@@ -333,6 +333,58 @@ body.folded .setup{display:none}body.folded .setbar{display:block}
 .link span{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 8px 18px rgba(22,32,90,.25)}
 @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}.link{padding:10px 0}}
 @media(max-width:600px){.rh img{width:88px;height:88px}.role{padding:20px}}
+
+/* ===== 톤앤매너 통일 (1장 기준): 흰 바탕 · 부드러운 면 카드(연보라=약·데이터 / 크림=내 행동) · 흰 속카드 · 선 없는 카드 ===== */
+.band.tint{background:#fff}
+.sec+.sec{border-top:1px solid #F0EEF8}
+.card,.sy,.gd,.cp,.st,.shot{border:0}
+.card{border-radius:28px;padding:26px}
+.card.ca{background:#F2EFFE}.card.cb{background:var(--y2)}
+.card h3{font-size:clamp(20px,2vw,23px)}
+.card.cb h3{color:#B26A00}.card.ca h3{color:var(--v)}
+.hbar .tr{background:#fff}
+.year{background:#fff}
+.steps3 div{background:#fff;border-radius:16px;padding:12px 16px}
+.steps3 .d{border-radius:50%;background:var(--y);color:var(--ink)}
+.curve rect:first-child{fill:#F5F1FF}
+.card.cb .curve{background:#fff;border-radius:16px;padding:8px}
+/* 3장 */
+.loopw{background:#F2EFFE;border-radius:28px;padding:26px}
+.ring svg circle:first-child{stroke:#fff}
+.shot{border-radius:18px;box-shadow:0 12px 28px rgba(22,32,90,.12)}
+.sy{background:var(--y2);border-radius:20px}
+.sy em{background:#fff}
+/* 2·4장 그림 카드 */
+.cp{background:#F2EFFE;border-radius:24px}
+.anim .comic.play .cp.on{box-shadow:0 0 0 3px var(--v),0 16px 36px rgba(90,71,245,.18)}
+.anim .comic:not(.rec).play .cp:nth-child(3).on{box-shadow:0 0 0 3px var(--pink),0 16px 36px rgba(240,68,122,.2)}
+/* 4장 아이콘 */
+.ic{background:#F2EFFE;border-radius:24px}
+.ic.key{background:#F2EFFE;box-shadow:inset 0 0 0 2px var(--v)}
+.ic img,.gh img,.rh img{mix-blend-mode:multiply}
+.ic img{border-radius:16px}
+.rail img{border:0;box-shadow:0 10px 24px rgba(22,32,90,.12)}
+/* 5장 가이드: 1장 카드와 같은 구조 */
+.gd{border-radius:28px;background:#F2EFFE;padding:22px;display:flex;flex-direction:column;gap:14px;overflow:visible}
+.gd.ex{background:var(--y2)}
+.gh{background:none!important;padding:0;gap:16px}
+.gh img{width:84px;height:72px;object-fit:cover;border-radius:18px}
+.gh small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.gh h3{color:var(--v);font-size:clamp(24px,2.6vw,30px)}
+.gd.ex .gh h3{color:#B26A00}
+.gd ul{padding:0;display:grid;gap:10px}
+.gd li{background:#fff;border:0;border-radius:16px;padding:13px 16px;align-items:center}
+.gd li .d{font-weight:800;letter-spacing:-.02em}
+.gd.ex li .d{color:#B26A00}
+/* 6장 */
+.st{background:#F2EFFE;border-radius:24px}
+.st.last{background:var(--y2)}
+.st .d{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--v);color:#fff;font-size:24px}
+.st.last .d{background:var(--y);color:var(--ink)}
+.join{border-radius:28px}
+.code{border-radius:18px}
+/* 요약 띠·주석 통일 */
+.sum{border-radius:22px}
 </style>
 </head>
 <body>
@@ -438,7 +490,7 @@ body.folded .setup{display:none}body.folded .setbar{display:block}
    <div class="cdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </figure>
   <div class="stats">
-   <div class="card">
+   <div class="card ca">
     <h3>약을 멈춘 뒤, 한 달에 다시 늘어난 체중</h3>
     <p class="note" style="margin-top:4px">비만치료제(주사·먹는 약) 중단 연구 37편, 9,341명을 모은 분석의 평균</p>
     <div class="hbar">
@@ -447,7 +499,7 @@ body.folded .setup{display:none}body.folded .setbar{display:block}
     </div>
     <div class="year"><span class="num">1.5년</span><p>세마글루타이드·터제파타이드 주사를 멈춘 뒤<br>치료 전 체중으로 돌아가기까지<br>걸릴 것으로 추정된 기간(모델 추정)</p></div>
    </div>
-   <div class="card">
+   <div class="card cb">
     <h3>기록은 이렇게 쓰여요</h3>
     <svg class="curve" viewBox="0 0 400 160" aria-label="치료 기간과 중단 이후 체중 흐름 개념도">
      <rect x="0" y="0" width="230" height="140" rx="10" fill="#EEEBFF"/>
@@ -544,13 +596,13 @@ body.folded .setup{display:none}body.folded .setbar{display:block}
   <h2>치료 중 식사·운동<br>기본 가이드</h2>
   <p class="lead">약으로 식사량이 줄면 근육도 함께 줄 수 있어요.<br><b>단백질</b>과 <b>근력운동</b>을 챙겨 주세요.</p>
   <div class="guide">
-   <div class="gd"><div class="gh"><img src="img/i_meal.jpg" alt=""><h3>식사</h3></div><ul>
+   <div class="gd"><div class="gh"><img src="img/i_meal.jpg" alt=""><div><small>근육을 지키는</small><h3>식사</h3></div></div><ul>
     <li><span class="d">70~100g</span><span>하루 단백질을 목표만큼 충분히</span></li>
     <li><span class="d">순서</span><span>채소 → 단백질 → 밥 순서로 먹기</span></li>
     <li><span class="d">부드럽게</span><span>속이 편하도록 조리하고 조금씩 자주</span></li>
     <li><span class="d">소분</span><span>단백질 반찬은 나눠서 냉동 보관</span></li>
    </ul></div>
-   <div class="gd ex"><div class="gh"><img src="img/i_ex.jpg" alt=""><h3>운동</h3></div><ul>
+   <div class="gd ex"><div class="gh"><img src="img/i_ex.jpg" alt=""><div><small>근육을 지키는</small><h3>운동</h3></div></div><ul>
     <li><span class="d">주 2~3회</span><span>근력운동은 빠뜨리지 않기</span></li>
     <li><span class="d">강도</span><span>약간 숨이 차거나 땀이 날 정도로</span></li>
     <li><span class="d">8~20번</span><span>반복할 수 있는 무게와 강도로</span></li>
