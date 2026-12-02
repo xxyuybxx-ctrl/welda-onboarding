@@ -229,6 +229,38 @@ body.folded .setup{display:none}body.folded .setbar{display:block}
  .band{padding:36px 24px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}}
+
+/* 움직임: 눈길만 끌고 내용은 가리지 않게. 줄인 동작 설정과 인쇄에서는 꺼짐 */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bobc{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 7px))}}
+@keyframes bobp{0%,100%{transform:translateY(-50%) rotate(4deg)}50%{transform:translateY(calc(-50% - 9px)) rotate(2.5deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(255,200,61,.35)}50%{box-shadow:0 0 0 10px rgba(255,200,61,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.anim .pill{animation:bob 3.6s ease-in-out infinite}
+.anim .pill:nth-of-type(2){animation-delay:-.9s}.anim .pill:nth-of-type(3){animation-delay:-1.8s}.anim .pill:nth-of-type(4){animation-delay:-2.7s}
+.anim .char{animation:bobc 5s ease-in-out infinite}
+.anim .ph{animation:bobp 5.5s ease-in-out infinite -1.2s}
+.anim .sum::before{animation:pulse 2.4s ease-in-out infinite}
+.anim .ring svg .orbit{transform-origin:50px 50px;animation:spin 24s linear infinite}
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .stag>*{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.anim .stag.in>*{opacity:1;transform:none}
+.anim .stag.in>*:nth-child(2){transition-delay:.08s}.anim .stag.in>*:nth-child(3){transition-delay:.16s}.anim .stag.in>*:nth-child(4){transition-delay:.24s}.anim .stag.in>*:nth-child(5){transition-delay:.32s}.anim .stag.in>*:nth-child(6){transition-delay:.4s}
+.anim .hbar .tr i{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.anim .hbar.in .tr i{transform:scaleX(1)}
+.anim .hbar .row.hi .tr i{transition-delay:.5s}
+.anim .curve .ln{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.4s ease .2s}
+.anim .curve.in .ln{stroke-dashoffset:0}
+.anim .curve .ln2{opacity:0;transition:opacity .6s ease 1.5s}
+.anim .curve.in .ln2{opacity:1}
+.anim .curve circle{opacity:0;transition:opacity .4s ease}
+.anim .curve.in circle{opacity:1}
+.anim .curve.in circle:nth-child(1){transition-delay:.3s}.anim .curve.in circle:nth-child(2){transition-delay:.8s}.anim .curve.in circle:nth-child(3){transition-delay:1.3s}.anim .curve.in circle:nth-child(4){transition-delay:1.9s}
+.anim .num.pop{animation:popin .6s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.anim *{animation:none!important;transition:none!important}.anim .rv,.anim .stag>*{opacity:1!important;transform:none!important}.anim .hbar .tr i{transform:none!important}.anim .curve .ln{stroke-dashoffset:0!important}.anim .curve .ln2,.anim .curve circle{opacity:1!important}}
+@media print{.anim *{animation:none!important;transition:none!important}.anim .rv,.anim .stag>*{opacity:1!important;transform:none!important}.anim .hbar .tr i{transform:none!important}.anim .curve .ln{stroke-dashoffset:0!important}.anim .curve .ln2,.anim .curve circle{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -347,8 +379,8 @@ body.folded .setup{display:none}body.folded .setbar{display:block}
     <svg class="curve" viewBox="0 0 400 160" aria-label="치료 기간과 중단 이후 체중 흐름 개념도">
      <rect x="0" y="0" width="230" height="140" rx="10" fill="#EEEBFF"/>
      <line x1="230" y1="6" x2="230" y2="140" stroke="#16205A" stroke-width="2" stroke-dasharray="5 5"/>
-     <path d="M12 28 C80 38 140 92 230 106" fill="none" stroke="#5A47F5" stroke-width="7" stroke-linecap="round"/>
-     <path d="M230 106 C280 96 330 66 388 44" fill="none" stroke="#F0447A" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>
+     <path class="ln" d="M12 28 C80 38 140 92 230 106" fill="none" stroke="#5A47F5" stroke-width="7" stroke-linecap="round"/>
+     <path class="ln2" d="M230 106 C280 96 330 66 388 44" fill="none" stroke="#F0447A" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>
      <g stroke="#fff" stroke-width="3"><circle cx="22" cy="29" r="9" fill="#5A47F5"/><circle cx="122" cy="62" r="9" fill="#5A47F5"/><circle cx="216" cy="104" r="9" fill="#5A47F5"/><circle cx="300" cy="84" r="9" fill="#FFC83D"/></g>
      <line x1="0" y1="140" x2="400" y2="140" stroke="#C9C5E3" stroke-width="2"/>
     </svg>
@@ -375,7 +407,7 @@ body.folded .setup{display:none}body.folded .setbar{display:block}
   <div class="loopw">
    <div>
    <div class="ring">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" fill="none" stroke="#EEEBFF" stroke-width="7"/><circle cx="50" cy="50" r="33" fill="none" stroke="#5A47F5" stroke-width="2" stroke-dasharray="3 3"/><path d="M80 37l3 6 4-5" fill="none" stroke="#5A47F5" stroke-width="2" stroke-linecap="round"/><path d="M20 63l-3-6-4 5" fill="none" stroke="#5A47F5" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" fill="none" stroke="#EEEBFF" stroke-width="7"/><circle class="orbit" cx="50" cy="50" r="33" fill="none" stroke="#5A47F5" stroke-width="2" stroke-dasharray="3 3"/><path d="M80 37l3 6 4-5" fill="none" stroke="#5A47F5" stroke-width="2" stroke-linecap="round"/><path d="M20 63l-3-6-4 5" fill="none" stroke="#5A47F5" stroke-width="2" stroke-linecap="round"/></svg>
     <div class="nd n1"><span class="d">1</span><b>내가 기록</b><span>집에서 식사·운동·증상</span></div>
     <div class="nd dr n2"><span class="d">2</span><b>원장님이 확인</b><span>진료실 웰다 Pro</span></div>
     <div class="nd dr n3"><span class="d">3</span><b>기록 보며 상담</b><span>4주마다 재방문</span></div>
@@ -2854,6 +2886,22 @@ document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
 mark(0);
+}
+
+{
+const R=document.documentElement;
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){
+ R.classList.add('anim');
+ const q=sel=>[...document.querySelectorAll(sel)];
+ q('main h2,main .lead,.sum,.note,.shot,.ring,.year').forEach(e=>e.classList.add('rv'));
+ q('.how,.vs,.icons,.flow,.guide,.symp,.steps3,.see,.meds').forEach(e=>e.classList.add('stag'));
+ const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll&&e.target.querySelectorAll('.num').forEach(n=>n.classList.add('pop'));rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:0});
+ q('.rv,.stag,.hbar,.curve').forEach(e=>rv.observe(e));
+ const year=document.querySelector('.year .num');if(year)rv.observe(year.parentElement);
+ const sweep=()=>q('.rv:not(.in),.stag:not(.in),.hbar:not(.in),.curve:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*.95&&r.bottom>0){e.classList.add('in');e.querySelectorAll('.num').forEach(n=>n.classList.add('pop'))}});
+ setTimeout(sweep,60);let st;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sweep,120)},{passive:true});
+}
 }
 </script>
 </body>
