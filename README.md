@@ -12,6 +12,7 @@
 | `deck/` | 슬라이드 보기 |
 | `builder/` | 교육자료 빌더 — 슬라이드를 골라 의원 맞춤 자료 · 맞춤 표지 · PPT/PDF 받기 |
 | `builder/data/` | Claude 빌더에서 올린 출처(예: 여성의원 제안)의 읽기 전용 복사본 — GitHub 빌더에도 같은 슬라이드가 보이도록 |
+| `welda-3min/` | 환자용 3분 교육 웹페이지 (비만주사·먹는 비만치료제 + 웰다 기록 안내, 병원 검색 → 파트너코드·설치 QR 자동 표시) |
 
 Claude 웹 버전 (팀 공유 저장 가능한 빌더 포함)
 - 빌더: https://claude.ai/artifact/2cPSivYa2w5pLaQMvq3bSG
